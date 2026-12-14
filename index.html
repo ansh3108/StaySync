@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>StaySync — PG Operations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header id="app-header" class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+              <path d="M9 20v-5.5a3 3 0 0 1 6 0V20" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">StaySync</span>
+            <span class="brand-subtitle" id="pg-subtitle">Kaveri PG • 45 Beds</span>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="kn">KN</button>
+            <button type="button" class="lang-btn" data-lang="hi">HI</button>
+          </div>
+          <button
+            type="button"
+            id="settings-toggle-btn"
+            class="icon-btn"
+            aria-expanded="false"
+            aria-controls="settings-panel"
+            aria-label="Demo & Cutoff Settings"
+            title="Demo & Cutoff Settings"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            <span id="settings-active-dot" class="active-dot hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="settings-panel" class="settings-panel hidden" role="region" aria-label="Demo Settings">
+        <div class="settings-row">
+          <div class="settings-info">
+            <span class="settings-label" id="settings-bypass-label">Demo Mode: Bypass Cutoff Lock</span>
+            <span class="settings-desc" id="settings-bypass-desc">Allow toggling Today's meals even after cutoff time</span>
+          </div>
+          <button
+            type="button"
+            id="header-bypass-toggle"
+            class="switch-btn"
+            role="switch"
+            aria-checked="false"
+            aria-labelledby="settings-bypass-label"
+          >
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+        <div class="settings-divider"></div>
+        <div class="settings-actions">
+          <span class="settings-meta" id="settings-resident-meta">Demo Resident: Arjun Nair • Room 101-A</span>
+          <button type="button" id="header-reset-btn" class="btn-secondary-sm">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <nav class="role-switcher" aria-label="Role Switcher">
+        <button type="button" class="role-btn" data-role="resident">Resident</button>
+        <button type="button" class="role-btn" data-role="cook">Cook</button>
+        <button type="button" class="role-btn" data-role="warden">Warden</button>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content"></main>
+
+    <footer id="app-footer" class="app-footer">
+      <span class="footer-meta">StaySync • Koramangala 4th Block, Bengaluru</span>
+      <button type="button" id="footer-reset-btn" class="footer-reset-btn">Reset Demo Data</button>
+    </footer>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Primary Navigation"></nav>
+  </div>
+
+  <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-actions-bar no-print">
+        <h2 id="receipt-modal-title" class="modal-heading">Rent Receipt</h2>
+        <button type="button" id="close-receipt-btn" class="icon-btn" aria-label="Close receipt">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="printable-receipt" class="receipt-paper"></div>
+      <div class="modal-footer no-print">
+        <button type="button" id="print-receipt-btn" class="btn-primary btn-full">Print / Save as PDF</button>
+        <button type="button" id="dismiss-receipt-btn" class="btn-secondary btn-full">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="qr-print-area" class="qr-print-only" aria-hidden="true"></div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
